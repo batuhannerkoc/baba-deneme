@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arora Model QR Bilgi Sistemi</title>
+  <meta name="description" content="Arora modelleri için QR kodla açılabilen statik teknik bilgi sitesi.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="logo">A</span><span>Arora QR Bilgi</span></a>
+      <div class="nav-actions">
+        <a class="btn" href="#modeller">Modeller</a>
+        <a class="btn primary" href="models/ar06-50.html">Örnek sayfa</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <span class="kicker">QR ile hızlı erişim</span>
+          <h1>Her modele ayrı bilgi sayfası.</h1>
+          <p>Bu siteyi hostladıktan sonra her motor için ayrı URL oluşur. O URL'yi QR koda koyarsın, müşteri/kullanıcı direkt ilgili model sayfasını açar.</p>
+          <div class="nav-actions" style="margin-top:22px">
+            <a class="btn primary" href="#modeller">Modelleri gör</a>
+            <a class="btn" href="README.md">Kurulum notu</a>
+          </div>
+        </div>
+        <aside class="glass-card stat-card">
+          <div class="stats">
+            <div class="stat"><strong id="totalCount">0</strong><span>Toplam model sayfası</span></div>
+            <div class="stat"><strong id="readyCount">0</strong><span>Dolu örnek model</span></div>
+            <div class="stat"><strong id="pendingCount">0</strong><span>Boş şablon</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="modeller" class="container">
+      <span class="kicker">Model listesi</span>
+      <h1 style="font-size:clamp(32px,5vw,54px); margin-top:10px">QR için model sayfaları</h1>
+      <p class="lead">Şimdilik AR06-50 ve Cappucino 50 dolu örnek olarak hazır. Diğer modellerin sayfaları da oluşturuldu; bilgilerini data/models.js içinden doldurabilirsin.</p>
+
+      <div class="toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="Model ara: cappucino, shark, 125...">
+        <a class="btn" href="QR_LINKS.txt">QR link listesi</a>
+      </div>
+      <div class="filters" aria-label="Filtreler">
+        <button class="filter active" data-filter="all">Tümü</button>
+        <button class="filter" data-filter="ready">Hazır olanlar</button>
+        <button class="filter" data-filter="50">50 cc</button>
+        <button class="filter" data-filter="125">125 cc</button>
+        <button class="filter" data-filter="electric">Elektrikli</button>
+      </div>
+      <div id="modelGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Statik HTML/CSS/JS site. GitHub Pages, Netlify veya herhangi bir hosting üzerinde çalışır.</div>
+  </footer>
+
+  <script src="data/models.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
